@@ -1,0 +1,59 @@
+<Window x:Class="Lab07.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ЛР № 7. Фигуры и трансформации WPF" Width="880" Height="670"
+        MinWidth="650" MinHeight="485" FontFamily="Segoe UI" FontSize="15"
+        Background="#EDF4FA" Foreground="#23364A">
+  <Window.Resources>
+    <EllipseGeometry x:Key="BadgeCircle" Center="42,42" RadiusX="34" RadiusY="34"/>
+    <LinearGradientBrush x:Key="ColdBrush" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#B8E0EF" Offset="0"/>
+      <GradientStop Color="#3279A2" Offset="1"/>
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="WarmBrush">
+      <GradientStop Color="#FBE4A4" Offset="0"/>
+      <GradientStop Color="#A84E3E" Offset="1"/>
+    </RadialGradientBrush>
+    <Style TargetType="ComboBox">
+      <Setter Property="Margin" Value="0,4,10,10"/>
+      <Setter Property="MinWidth" Value="155"/>
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="15">
+    <StackPanel DockPanel.Dock="Top">
+      <WrapPanel>
+        <StackPanel><TextBlock Text="Фигуры"/>
+          <ComboBox x:Name="FigureMode">
+            <ComboBoxItem>1: Rectangle, Polygon</ComboBoxItem><ComboBoxItem>2: Ellipse, Polyline</ComboBoxItem>
+            <ComboBoxItem>3: Polyline, Rectangle</ComboBoxItem><ComboBoxItem>4: Ellipse, Polygon</ComboBoxItem>
+            <ComboBoxItem>5: Ellipse, Line</ComboBoxItem>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel><TextBlock Text="Контейнеры"/>
+          <ComboBox x:Name="PanelMode"><ComboBoxItem>А: Grid + Canvas</ComboBoxItem><ComboBoxItem>Б: Grid + Viewbox</ComboBoxItem></ComboBox>
+        </StackPanel>
+        <StackPanel><TextBlock Text="Сложная фигура"/>
+          <ComboBox x:Name="GeometryMode"><ComboBoxItem>а: GeometryGroup</ComboBoxItem><ComboBoxItem>б: CombinedGeometry</ComboBoxItem></ComboBox>
+        </StackPanel>
+      </WrapPanel>
+      <WrapPanel>
+        <StackPanel><TextBlock Text="Трансформации"/>
+          <ComboBox x:Name="TransformMode">
+            <ComboBoxItem>I: сдвиг и вращение</ComboBoxItem><ComboBoxItem>II: сдвиг и масштаб</ComboBoxItem>
+            <ComboBoxItem>III: наклон и вращение</ComboBoxItem><ComboBoxItem>IV: наклон и масштаб</ComboBoxItem>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel Width="160" Margin="8,0"><TextBlock x:Name="FirstLabel"/><Slider x:Name="First" Value="0"/></StackPanel>
+        <StackPanel Width="160" Margin="8,0"><TextBlock x:Name="SecondLabel"/><Slider x:Name="Second" Value="0"/></StackPanel>
+        <Button x:Name="Reset" Content="Сбросить" Padding="12,4" VerticalAlignment="Center"/>
+      </WrapPanel>
+    </StackPanel>
+    <Border BorderBrush="#B9C8D4" BorderThickness="1" Background="White" ClipToBounds="True">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <ContentControl x:Name="LeftScene" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        <ContentControl x:Name="Right" Grid.Column="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+      </Grid>
+    </Border>
+  </DockPanel>
+</Window>

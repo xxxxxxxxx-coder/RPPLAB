@@ -1,0 +1,65 @@
+<Window x:Class="Lab06.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ЛР № 6. Построитель предложений WPF" Width="970" Height="620"
+        MinWidth="790" MinHeight="500" Background="#EDF4FA" Foreground="#23364A"
+        FontFamily="Segoe UI" FontSize="15">
+  <Window.Resources>
+    <Style TargetType="ComboBox">
+      <Setter Property="Margin" Value="0,3,10,8"/>
+      <Setter Property="MinWidth" Value="135"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="9,4"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <StackPanel>
+      <WrapPanel>
+        <StackPanel><TextBlock Text="Тема"/><ComboBox x:Name="Topic"/></StackPanel>
+        <StackPanel><TextBlock Text="Порядок слов"/><ComboBox x:Name="Order"/></StackPanel>
+        <StackPanel><TextBlock Text="Основной контейнер"/><ComboBox x:Name="LayoutMode"><ComboBoxItem>A: Grid</ComboBoxItem><ComboBoxItem>Б: DockPanel</ComboBoxItem></ComboBox></StackPanel>
+        <StackPanel><TextBlock Text="Показ предложения"/><ComboBox x:Name="DisplayMode"><ComboBoxItem>1: Label + ScrollViewer</ComboBoxItem><ComboBoxItem>2: Label + Expander</ComboBoxItem><ComboBoxItem>3: TextBlock + ScrollViewer</ComboBoxItem><ComboBoxItem>4: TextBlock + Expander</ComboBoxItem></ComboBox></StackPanel>
+      </WrapPanel>
+      <WrapPanel>
+        <StackPanel><TextBlock Text="Редактируемый список"/><ComboBox x:Name="EditMode"><ComboBoxItem>I: ListBox</ComboBoxItem><ComboBoxItem>II: ComboBox</ComboBoxItem></ComboBox></StackPanel>
+        <StackPanel><TextBlock Text="Проверка ввода"/><ComboBox x:Name="ValidationMode"><ComboBoxItem>а: PreviewTextInput</ComboBoxItem><ComboBoxItem>б: PreviewKeyDown</ComboBoxItem></ComboBox></StackPanel>
+      </WrapPanel>
+    </StackPanel>
+    <ContentControl x:Name="Host" Grid.Row="1">
+      <Grid x:Name="ContentGrid">
+        <StackPanel x:Name="ContentBody">
+          <WrapPanel x:Name="Words" Margin="0,10">
+            <ListBox x:Name="List" Width="210" Height="110">
+              <ListBoxItem>изучает</ListBoxItem>
+              <ListBoxItem>объясняет</ListBoxItem>
+              <ListBoxItem>повторяет</ListBoxItem>
+            </ListBox>
+            <ComboBox x:Name="Combo" Width="210"/>
+            <GroupBox x:Name="Group" Width="210"><StackPanel x:Name="Radios"/></GroupBox>
+          </WrapPanel>
+          <TextBlock Text="Новое слово или замена"/>
+          <WrapPanel Margin="0,4,0,12">
+            <TextBox x:Name="Editor" Width="245" Margin="0,0,8,0"/>
+            <Button x:Name="Add">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="+" FontWeight="Bold" Margin="0,0,6,0"/>
+                <AccessText Text="_Добавить"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="Edit" Content="Изменить"/>
+            <Button x:Name="Remove" Content="Удалить"/>
+          </WrapPanel>
+          <TextBlock x:Name="Status" Foreground="#80332A" Margin="0,0,0,8"/>
+          <ContentControl x:Name="Result"/>
+          <TextBlock Margin="0,12,0,0" Text="{Binding Text, ElementName=Editor, StringFormat=Ввод: {0}}"/>
+        </StackPanel>
+      </Grid>
+    </ContentControl>
+  </Grid>
+</Window>
